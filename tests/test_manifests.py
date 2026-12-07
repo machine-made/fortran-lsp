@@ -26,6 +26,11 @@ class Manifests(unittest.TestCase):
         top = re.search(r"^## (\S+)", (ROOT / "CHANGELOG.md").read_text(), re.M).group(1)
         self.assertEqual(top, self.plugin["version"])
 
+    def test_network_hosts_declared(self):
+        # Nothing in the plugin reaches the network; declaring it keeps
+        # `claude plugin validate` and marketplace sync free of host warnings.
+        self.assertEqual(self.plugin.get("network"), {"hosts": []})
+
     def test_name_pattern(self):
         self.assertRegex(self.plugin["name"], r"^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$")
 
