@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- Declared in `plugin.json` that the plugin reaches no network hosts: `"network": {"hosts": []}`. fortls runs with `--disable_autoupdate`, and the compile check runs gfortran locally. `claude plugin validate` no longer reports undeclared hosts.
+
 ## 1.3.1
 
 - Changed the `fortran` skill to stop and ask before installing gfortran when it is missing, with the command that works in Claude's code sandbox (`apt-get update` first)

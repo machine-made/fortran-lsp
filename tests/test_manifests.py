@@ -26,6 +26,12 @@ class Manifests(unittest.TestCase):
         top = re.search(r"^## (\S+)", (ROOT / "CHANGELOG.md").read_text(), re.M).group(1)
         self.assertEqual(top, self.plugin["version"])
 
+    def test_network_hosts_declared(self) -> None:
+        # Nothing in the plugin reaches the network, which rests on fortls
+        # keeping auto-update off.
+        self.assertEqual(self.plugin.get("network"), {"hosts": []})
+        self.assertIn("--disable_autoupdate", self.plugin["lspServers"]["fortls"]["args"])
+
     def test_name_pattern(self):
         self.assertRegex(self.plugin["name"], r"^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$")
 
