@@ -2,7 +2,7 @@
 
 ## 1.3.2
 
-- Declared in `plugin.json` that the plugin reaches no network hosts (`"network": {"hosts": []}`): fortls runs with `--disable_autoupdate` and the compile check runs gfortran locally, so `claude plugin validate` and marketplace sync no longer report undeclared hosts
+- Declared in `plugin.json` that the plugin reaches no network hosts: `"network": {"hosts": []}`. fortls runs with `--disable_autoupdate`, and the compile check runs gfortran locally. `claude plugin validate` no longer reports undeclared hosts.
 
 ## 1.3.1
 
