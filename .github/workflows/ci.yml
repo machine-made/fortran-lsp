@@ -30,7 +30,7 @@ jobs:
           if ! command -v gfortran >/dev/null; then
             if [ "$RUNNER_OS" = macOS ]; then
               brew install gcc
-              ln -sf "$(ls "$(brew --prefix)"/bin/gfortran-* | head -1)" "$(brew --prefix)/bin/gfortran"
+              ln -sf "$(find "$(brew --prefix)/bin" -maxdepth 1 -name 'gfortran-*' | sort | head -1)" "$(brew --prefix)/bin/gfortran"
             else
               sudo apt-get update && sudo apt-get install -y gfortran
             fi

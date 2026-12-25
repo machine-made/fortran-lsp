@@ -1,0 +1,13 @@
+[tools]
+python = "3.14.11"
+actionlint = "1.7.12"
+shellcheck = "0.12.0"
+zizmor = "1.33.1"
+
+[tasks.check]
+run = [
+  "gfortran --version",
+  "python -m unittest discover -s tests -v",
+  "actionlint .github/workflows/*.yml",
+  "zizmor --offline --min-severity high .github/workflows",
+]
