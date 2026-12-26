@@ -90,7 +90,7 @@ jobs:
           latest() {
             local out
             out=$(gh api "repos/$REPO/commits/$SHA/check-runs?app_id=$1${2:+&check_name=$2}&filter=all&per_page=100" \
-              --jq '[.check_runs[] | select((.details_url // "") as $u | ($u | test("/pull/"; "i") | not) or ($u | test("/pull/" + env.PR + "([/?#]|$)"; "i"))) | {id, head_sha, name, app: {id: .app.id}, status, conclusion, started_at, details_url, title: .output.title, output: {title: .output.title}}] | max_by(.id)') || out=null
+              --jq '[.check_runs[] | select((.details_url // "") | (test("/pull/"; "i") | not) or test("/pull/" + env.PR + "([/?#]|$)"; "i")) | {id, head_sha, name, app: {id: .app.id}, status, conclusion, started_at, details_url, title: .output.title, output: {title: .output.title}}] | max_by(.id)') || out=null
             echo "$out"
           }
           # True when CodeRabbit finished a review on any commit of this PR
