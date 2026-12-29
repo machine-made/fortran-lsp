@@ -32,6 +32,11 @@ class Manifests(unittest.TestCase):
         self.assertEqual(self.plugin.get("network"), {"hosts": []})
         self.assertIn("--disable_autoupdate", self.plugin["lspServers"]["fortls"]["args"])
 
+    def test_no_keys_the_claude_ai_sync_rejects(self) -> None:
+        # The claude.ai marketplace sync strips these and shows a warning.
+        rejected = {"$schema", "icon", "privacyPolicyUrl", "supportUrl"}
+        self.assertEqual(rejected & self.plugin.keys(), set())
+
     def test_name_pattern(self):
         self.assertRegex(self.plugin["name"], r"^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$")
 

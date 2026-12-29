@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3
+
+- Removed `$schema`, `icon`, `privacyPolicyUrl` and `supportUrl` from `plugin.json`. The claude.ai marketplace sync does not recognize them and reported a warning. Only a listing in Anthropic's plugin directory reads the last three, so add them back before a submission there. The README still has the privacy and support sections.
+
 ## 1.3.2
 
 - Declared in `plugin.json` that the plugin reaches no network hosts: `"network": {"hosts": []}`. fortls runs with `--disable_autoupdate`, and the compile check runs gfortran locally. `claude plugin validate` no longer reports undeclared hosts.
