@@ -35,6 +35,15 @@ definitions) with a `.fortls` file at the project root — see
 [plugins/fortls-lsp/README.md](plugins/fortls-lsp/README.md) and the
 [fortls options reference](https://fortls.fortran-lang.org/options.html).
 
+## Directory edition
+
+[plugins/machine-made-fortran](plugins/machine-made-fortran) is a second plugin with
+only the skill, for Anthropic's plugin directory. The directory accepts language servers
+and scripts only from organizations it has verified. In this edition Claude runs gfortran
+directly instead of through `check_fortran.py`. It is not in this repository's
+marketplace, because `fortls-lsp` already does more. Sections 3 and 4 of the two
+`SKILL.md` files must stay the same; a test checks it.
+
 ## Development
 
 ```bash

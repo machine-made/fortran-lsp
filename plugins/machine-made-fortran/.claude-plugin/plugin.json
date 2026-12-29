@@ -1,0 +1,14 @@
+{
+  "name": "machine-made-fortran",
+  "displayName": "Fortran (gfortran checks)",
+  "version": "1.0.0",
+  "description": "Fortran skill: compile-checks Fortran edits with gfortran when it is installed, debugs runtime errors and follows modern Fortran conventions",
+  "author": {
+    "name": "Ricardo Frantz",
+    "url": "https://github.com/machine-made"
+  },
+  "homepage": "https://github.com/machine-made/fortran-lsp",
+  "repository": "https://github.com/machine-made/fortran-lsp",
+  "license": "MIT",
+  "keywords": ["fortran", "gfortran", "hpc", "scientific-computing"]
+}
