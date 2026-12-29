@@ -19,23 +19,23 @@ It works in Claude Code, Cowork and Claude apps on the web, desktop and mobile.
 
 ## What you need
 
-The compile checks need gfortran wherever Claude runs the code: on your computer in
-Claude Code and Cowork, and in the code-execution sandbox in Claude apps.
+The compile checks need gfortran wherever Claude runs the code. In Claude Code and
+Cowork, that is your computer. In Claude apps, it is the code-execution sandbox.
 [fortran-lang.org](https://fortran-lang.org/learn/os_setup/install_gfortran/) explains
 how to install it. When gfortran is missing, Claude asks before installing it. Without
-it, the skill still applies its conventions and reviews the code by reading it, and the
-answer starts with "Not compile-checked".
+it, Claude reviews the code by reading it, and the answer starts with
+"Not compile-checked".
 
 ## What it runs
 
 The plugin contains instructions only: no scripts, hooks or servers. The instructions
 tell Claude to run `gfortran -fsyntax-only -Wall` on your files. Module files go to a
-temporary folder, so the check writes nothing into your project. For runtime bugs, Claude
+temporary folder that is deleted afterwards. The check writes nothing into your project. For runtime bugs, Claude
 builds your program with debugging flags and runs it. When your project has its own
 build (fpm, CMake, make), Claude finishes with that build and your tests.
 
-If your project has a `.fortls` file, Claude uses its preprocessor definitions, include
-folders and excluded paths for the check.
+Claude also reads a `.fortls`, `.fortlsrc` or `.fortls.json` file at the project root. The
+check uses its `pp_defs`, `include_dirs` and `excl_paths`.
 
 ## Privacy
 
