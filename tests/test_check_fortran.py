@@ -1,6 +1,7 @@
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -54,6 +55,43 @@ class CheckFortran(unittest.TestCase):
         rc, out, _ = run("warning/warn.f90", "--root", "warning")
         self.assertEqual(rc, 0, out)
         self.assertRegex(out, r"warning/warn\.f90:3:\d+: warning: Unused variable 'unused'")
+
+    def test_no_warnings_reports_zero_warnings(self):
+        rc, out, _ = run("warning/warn.f90", "--root", "warning")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("0 warning(s)", out)
+        rc, out, _ = run("warning/warn.f90", "--root", "warning", "--no-warnings")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("0 warning(s)", out)
+        self.assertNotIn("Unused variable", out)
+
+    def test_include_directory_adds_include_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "src").mkdir()
+            (work / "inc").mkdir()
+            (work / "inc/defs.inc").write_text("integer, parameter :: answer = 42\n")
+            (work / "src/main.f90").write_text(
+                "program p\n"
+                "  implicit none\n"
+                '  include "defs.inc"\n'
+                "  print *, answer\n"
+                "end program p\n"
+            )
+            rc, out, _ = run("src/main.f90", "--root", ".", cwd=work)
+            self.assertEqual(rc, 1, out)
+            rc, out, _ = run("src/main.f90", "--root", ".", "-I", "inc", cwd=work)
+            self.assertEqual(rc, 0, out)
+            self.assertIn("1 file(s), 0 error(s)", out)
+
+    def test_flag_is_passed_to_gfortran(self):
+        rc, out, _ = run("warning/warn.f90", "--root", "warning", "--flag=-Werror")
+        self.assertEqual(rc, 1, out)
+
+    def test_missing_path_exits_2_and_names_the_path(self):
+        rc, out, err = run("no/such/path.f90")
+        self.assertEqual(rc, 2, out)
+        self.assertIn("no/such/path.f90", err)
 
     def test_dependency_error_is_reported_on_the_dependency(self):
         tmp = Path(self.id().replace(".", "_"))
